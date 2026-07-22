@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Los Manantiales de Concá — Tu opinión antes de la asamblea</title>
+<meta name="description" content="Conoce las propuestas para el manejo del Nacimiento de Concá y comparte tu opinión antes de la asamblea ejidal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  /* ============ PALETA — el agua del Nacimiento ============ */
+  :root{
+    --sabino:#17403A; --agua:#2FA39A; --agua-luz:#DDF2EF;
+    --papel:#FBF8F1; --tinta:#24312D; --maiz:#C9971C; --maiz-osc:#8A6510;
+    --card:#FFFFFF; --borde:#D8E4E1;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} }
+  body{
+    font-family:'Atkinson Hyperlegible', Arial, sans-serif;
+    font-size:19px; line-height:1.65; color:var(--tinta);
+    background:var(--papel);
+  }
+  h1,h2,h3{font-family:'Fraunces', Georgia, serif; line-height:1.15; color:var(--sabino);}
+  p{margin-bottom:1em;}
+  strong{color:var(--sabino);}
+  .marco{max-width:760px; margin:0 auto;}
+  .contenido{padding:0 22px;}
+
+  /* ============ VISTAS (navegación interna) ============ */
+  .vista{display:none;}
+  .vista.activa{display:block;}
+
+  /* ============ ENCABEZADO ============ */
+  header{background:var(--sabino); color:var(--papel); padding:48px 22px 40px;}
+  .eyebrow{
+    font-size:14px; letter-spacing:.18em; text-transform:uppercase;
+    font-weight:700; color:var(--agua-luz); margin-bottom:14px;
+  }
+  header h1{color:var(--papel); font-size:clamp(32px,7vw,52px); font-weight:700; margin-bottom:8px;}
+  header h1 .agua-t{color:#7FD6CC;}
+  header .baja{font-size:21px; max-width:34em; color:#E9F3F1; margin-top:14px;}
+  .gota{
+    display:inline-block; width:14px; height:14px; border-radius:50% 50% 50% 0;
+    background:var(--agua); transform:rotate(-45deg); margin-right:10px;
+  }
+  .aviso-acompana{
+    background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.25);
+    border-radius:12px; padding:16px 18px; margin-top:24px; font-size:18px; color:#E9F3F1;
+  }
+  /* Encabezado compacto en vistas interiores */
+  .cabeza-mini{background:var(--sabino); padding:18px 22px;}
+  .cabeza-mini .marco{display:flex; align-items:center; gap:12px;}
+  .volver{
+    display:inline-flex; align-items:center; gap:8px;
+    color:var(--papel); text-decoration:none; font-weight:700; font-size:18px;
+    padding:10px 16px; border:1.5px solid rgba(255,255,255,.4); border-radius:999px;
+  }
+  .volver:hover{background:rgba(255,255,255,.12);}
+
+  section{padding:40px 0;}
+
+  /* ============ POZAS ============ */
+  .poza{display:flex; align-items:center; gap:14px; margin-bottom:6px;}
+  .poza .num{
+    flex:0 0 auto; width:56px; height:56px; border-radius:50%;
+    background:var(--agua); color:#fff; font-family:'Fraunces',serif;
+    font-size:26px; font-weight:700; display:flex; align-items:center; justify-content:center;
+  }
+  .poza h2{font-size:clamp(26px,5.5vw,34px);}
+  .que-se-decide{
+    font-size:15px; letter-spacing:.14em; text-transform:uppercase; font-weight:700;
+    color:var(--agua); margin-bottom:18px;
+  }
+
+  /* ============ PISO COMÚN (home) ============ */
+  .piso{background:var(--agua-luz); border-top:2px solid var(--agua); border-bottom:2px solid var(--agua);}
+  .piso h2{margin-bottom:4px; font-size:clamp(26px,5.5vw,34px);}
+  .piso .sub{font-weight:700; color:var(--sabino); margin-bottom:20px;}
+  .piso ul{list-style:none;}
+  .piso li{padding:12px 0 12px 34px; position:relative; border-bottom:1px dashed #B7D6D1;}
+  .piso li:last-child{border-bottom:none;}
+  .piso li::before{
+    content:""; position:absolute; left:0; top:20px;
+    width:16px; height:16px; border-radius:50% 50% 50% 0;
+    background:var(--sabino); transform:rotate(-45deg);
+  }
+  .consultas{display:flex; flex-wrap:wrap; gap:12px; margin-top:22px;}
+  .btn-consulta{
+    display:inline-flex; align-items:center; gap:10px;
+    background:#fff; color:var(--sabino); border:2px solid var(--sabino);
+    border-radius:12px; padding:14px 20px; font-weight:700; font-size:18px;
+    text-decoration:none; min-height:56px;
+  }
+  .btn-consulta:hover{background:var(--sabino); color:#fff;}
+  .sellos{margin-top:26px;}
+  .sellos p{font-size:16px; font-weight:700; color:var(--sabino); margin-bottom:10px;}
+  .chips{display:flex; flex-wrap:wrap; gap:8px;}
+  .chip{
+    font-size:15px; background:#fff; border:1.5px solid var(--sabino);
+    color:var(--sabino); border-radius:999px; padding:6px 14px; font-weight:700;
+  }
+
+  /* ============ TARJETAS DE LOS 4 PUNTOS (home) ============ */
+  .puntos h2{font-size:clamp(26px,5.5vw,34px); margin-bottom:6px;}
+  .puntos .sub{color:#4A5A55; margin-bottom:22px;}
+  .tarjetas-puntos{display:grid; grid-template-columns:1fr; gap:16px;}
+  @media(min-width:600px){ .tarjetas-puntos{grid-template-columns:1fr 1fr;} }
+  .tarjeta-punto{
+    display:block; background:var(--card); border:2px solid var(--borde);
+    border-radius:16px; padding:22px 20px; text-decoration:none; color:var(--tinta);
+  }
+  .tarjeta-punto:hover{border-color:var(--agua); box-shadow:0 4px 14px rgba(23,64,58,.10);}
+  .tarjeta-punto .num-chico{
+    display:inline-flex; width:40px; height:40px; border-radius:50%;
+    background:var(--agua); color:#fff; font-family:'Fraunces',serif; font-size:20px;
+    font-weight:700; align-items:center; justify-content:center; margin-bottom:10px;
+  }
+  .tarjeta-punto h3{font-size:22px; margin-bottom:6px;}
+  .tarjeta-punto p{font-size:17px; color:#4A5A55; margin-bottom:12px;}
+  .tarjeta-punto .entra{color:var(--maiz-osc); font-weight:700; font-size:17px;}
+
+  /* ============ REGLAMENTO Y ZONIFICACIÓN ============ */
+  .regla-lista{list-style:none; margin:14px 0 24px;}
+  .regla-lista li{
+    background:var(--card); border:1.5px solid var(--borde); border-radius:12px;
+    padding:14px 16px 14px 44px; margin-bottom:10px; position:relative; font-size:18px;
+  }
+  .regla-lista li::before{
+    content:""; position:absolute; left:16px; top:21px;
+    width:14px; height:14px; border-radius:50% 50% 50% 0;
+    background:var(--agua); transform:rotate(-45deg);
+  }
+  .bloque-titulo{
+    font-size:15px; letter-spacing:.14em; text-transform:uppercase; font-weight:700;
+    color:var(--maiz-osc); margin:26px 0 10px;
+  }
+  .mapa-pendiente{
+    border:2px dashed var(--agua); border-radius:16px; background:#fff;
+    padding:28px 22px; text-align:center; color:#4A5A55; font-size:17px; margin:18px 0;
+  }
+  /* Para colocar el mapa de zonificación: sustituir el div.mapa-pendiente por
+     <img src="zonificacion.png" alt="Mapa de zonas del Nacimiento" style="width:100%; border-radius:16px;"> */
+
+  /* ============ OPCIONES ============ */
+  .opciones{display:flex; flex-direction:column; gap:18px; margin:10px 0 26px;}
+  .opcion{
+    background:var(--card); border:2px solid var(--borde); border-radius:16px;
+    padding:22px 20px 18px;
+  }
+  .opcion h3{font-size:23px; margin-bottom:4px;}
+  .opcion .resumen{font-size:18px; color:#4A5A55; margin-bottom:14px;}
+  .pyc{display:grid; grid-template-columns:1fr; gap:10px;}
+  @media(min-width:560px){ .pyc{grid-template-columns:1fr 1fr;} }
+  .pyc div{border-radius:10px; padding:12px 14px; font-size:17px;}
+  .pros{background:#EAF5EC; border-left:4px solid #3E7D53;}
+  .contras{background:#FBF0E4; border-left:4px solid #B26B2C;}
+  .pyc b{display:block; font-size:14px; letter-spacing:.1em; text-transform:uppercase; margin-bottom:6px;}
+  .pros b{color:#2C5E3D;} .contras b{color:#8A5220;}
+  .pyc ul{list-style:none;}
+  .pyc li{padding:3px 0 3px 18px; position:relative;}
+  .pros li::before{content:"+"; position:absolute; left:0; font-weight:700; color:#2C5E3D;}
+  .contras li::before{content:"–"; position:absolute; left:0; font-weight:700; color:#8A5220;}
+
+  /* ============ VOTO DE PRÁCTICA ============ */
+  .urna{
+    background:#FFF9EA; border:2px solid var(--maiz); border-radius:16px;
+    padding:22px 20px; margin-bottom:18px;
+  }
+  .urna h4{font-family:'Fraunces',serif; font-size:21px; color:var(--maiz-osc); margin-bottom:6px;}
+  .urna .nota{font-size:16px; color:#6B5A2C; margin-bottom:16px;}
+  .semillas{display:flex; flex-direction:column; gap:10px; margin-bottom:16px;}
+  .semilla{
+    display:flex; align-items:center; gap:12px; background:#fff;
+    border:2px solid #E4D3A2; border-radius:12px; padding:14px 16px;
+    font-size:18px; cursor:pointer; min-height:56px; text-align:left; width:100%;
+    font-family:inherit; color:var(--tinta); font-weight:700;
+  }
+  .semilla .grano{
+    flex:0 0 auto; width:22px; height:22px; border-radius:50% 50% 50% 0;
+    transform:rotate(-45deg); background:#EFE7D2; border:2px solid var(--maiz);
+  }
+  .semilla[aria-pressed="true"]{background:#FDF3D7; border-color:var(--maiz-osc);}
+  .semilla[aria-pressed="true"] .grano{background:var(--maiz);}
+  .semilla:focus-visible, .btn:focus-visible, .tarjeta-punto:focus-visible,
+  .btn-consulta:focus-visible, .volver:focus-visible,
+  textarea:focus-visible, input:focus-visible{
+    outline:3px solid var(--agua); outline-offset:2px;
+  }
+  .btn{
+    font-family:inherit; font-size:19px; font-weight:700; cursor:pointer;
+    border:none; border-radius:12px; padding:16px 26px; min-height:56px;
+  }
+  .btn-maiz{background:var(--maiz); color:#fff;}
+  .btn-maiz:hover{background:var(--maiz-osc);}
+  .btn-agua{background:var(--sabino); color:#fff;}
+  .btn-agua:hover{background:#0F2E29;}
+  .btn[disabled]{opacity:.55; cursor:default;}
+
+  /* ============ COMENTARIOS ============ */
+  .comentar{background:var(--card); border:2px solid var(--borde); border-radius:16px; padding:22px 20px;}
+  .comentar h4{font-family:'Fraunces',serif; font-size:21px; margin-bottom:6px;}
+  .comentar .nota{font-size:16px; color:#4A5A55; margin-bottom:14px;}
+  textarea, input[type=text]{
+    width:100%; font-family:inherit; font-size:18px; padding:14px;
+    border:2px solid var(--borde); border-radius:10px; background:#fff; color:var(--tinta);
+  }
+  textarea{min-height:110px; resize:vertical; margin-bottom:12px;}
+  .fila-datos{display:grid; grid-template-columns:1fr; gap:10px; margin-bottom:14px;}
+  @media(min-width:560px){ .fila-datos{grid-template-columns:1fr 1fr;} }
+  label{font-size:16px; font-weight:700; color:var(--sabino); display:block; margin-bottom:4px;}
+  .opcional{font-weight:400; color:#6B7A75;}
+  .gracias{
+    display:none; background:#EAF5EC; border-left:4px solid #3E7D53;
+    border-radius:10px; padding:14px 16px; font-size:17px; margin-top:12px;
+  }
+  .gracias.ver{display:block;}
+
+  /* ============ PIE ============ */
+  footer{background:var(--sabino); color:#DCE9E6; padding:40px 22px; font-size:17px;}
+  footer h2{color:var(--papel); font-size:26px; margin-bottom:10px;}
+  footer a{color:#7FD6CC;}
+  .separa{height:1px; background:rgba(255,255,255,.25); margin:22px 0;}
+</style>
+</head>
+<body>
+
+<!-- ==================== VISTA: INICIO ==================== -->
+<div class="vista activa" id="vista-inicio">
+
+  <header>
+    <div class="marco">
+      <p class="eyebrow">Asamblea ejidal · Delegación de Concá · Sierra Gorda</p>
+      <h1>Los manantiales son <span class="agua-t">de todos.</span><br>Su cuidado, también.</h1>
+      <p class="baja">Pronto, la asamblea del Ejido Concá decidirá cómo se cuida y se administra <strong style="color:#fff">el Nacimiento</strong>. Aquí puedes conocer las propuestas con calma, <strong style="color:#fff">antes</strong> de la asamblea, y dejar tu opinión.</p>
+      <div class="aviso-acompana">
+        <span class="gota"></span><strong style="color:#fff">Si estás leyendo esto con tu papá, tu mamá o tus abuelos:</strong> léeles cada parte en voz alta y sin prisa. Su opinión es la que queremos escuchar.
+      </div>
+    </div>
+  </header>
+
+  <section class="piso">
+    <div class="marco contenido">
+      <h2>Lo que ya está acordado</h2>
+      <p class="sub">Esto no se vota — es el punto de partida, respaldado por la ley y por acuerdos anteriores:</p>
+      <ul>
+        <li><strong>Zonificación y restauración.</strong> El Nacimiento tiene zonas definidas de uso responsable (picnic, nado, camping, estacionamiento) y de conservación (revegetación, protección ecológica y del Árbol Milenario).</li>
+        <li><strong>El reglamento para visitantes</strong> sigue vigente y aplica a todos por igual.</li>
+        <li><strong>Horario:</strong> el acceso al agua es de 8 de la mañana a 7 de la tarde.</li>
+        <li><strong>"Gente local"</strong> es quien pertenece a la delegación de Concá: Concá, El Crucero, El Sabinito, Las Trancas y Mesa de Palo Blanco. Quien se fue a trabajar fuera <strong>no pierde</strong> este derecho al volver.</li>
+        <li><strong>Cuentas claras desde hoy:</strong> lo que se recaude se manejará con claridad hacia la comunidad, mirando hacia adelante.</li>
+      </ul>
+      <div class="consultas">
+        <a class="btn-consulta" href="#reglamento">📄 Consultar el reglamento</a>
+        <a class="btn-consulta" href="#zonificacion">🗺️ Ver la zonificación</a>
+      </div>
+      <div class="sellos">
+        <p>El reglamento del Nacimiento lo respaldan:</p>
+        <div class="chips">
+          <span class="chip">Ejido Concá</span><span class="chip">Delegación Concá</span>
+          <span class="chip">CONANP</span><span class="chip">Reserva Sierra Gorda</span>
+          <span class="chip">Ecología · Arroyo Seco</span><span class="chip">Turismo · Arroyo Seco</span>
+          <span class="chip">Policía Municipal</span><span class="chip">Protección Civil</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="puntos">
+    <div class="marco contenido">
+      <h2>Los cuatro puntos que se votarán</h2>
+      <p class="sub">Entra a cada uno, conoce las opciones con calma y deja tu opinión. Puedes empezar por el que quieras.</p>
+      <div class="tarjetas-puntos">
+        <a class="tarjeta-punto" href="#cobro">
+          <span class="num-chico">1</span>
+          <h3>El cobro de entrada</h3>
+          <p>¿Cuánto debe pagar la gente local por entrar al Nacimiento?</p>
+          <span class="entra">Conocer las 3 opciones →</span>
+        </a>
+        <a class="tarjeta-punto" href="#temporadas">
+          <span class="num-chico">2</span>
+          <h3>Las temporadas</h3>
+          <p>¿Abrir todo el año, o cerrar en invierno para que el lugar descanse?</p>
+          <span class="entra">Conocer las 2 opciones →</span>
+        </a>
+        <a class="tarjeta-punto" href="#comite">
+          <span class="num-chico">3</span>
+          <h3>Un comité para los manantiales</h3>
+          <p>¿Formar un grupo permanente que se encargue del cuidado y la administración?</p>
+          <span class="entra">Conocer la propuesta →</span>
+        </a>
+        <a class="tarjeta-punto" href="#cuentas">
+          <span class="num-chico">4</span>
+          <h3>Las cuentas, a la vista</h3>
+          <p>¿Entregar cada año un reporte de cuánto entró y en qué se usó?</p>
+          <span class="entra">Conocer la propuesta →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="algo-mas">
+    <div class="marco contenido">
+      <div class="poza"><span class="num">✦</span><h2>¿Algo más que quieras decir?</h2></div>
+      <p>Si tienes una preocupación, una idea o un recuerdo del Nacimiento que quieras compartir para esta decisión, este espacio es tuyo.</p>
+      <div class="comentar" data-tema="general">
+        <textarea placeholder="Escribe aquí…" aria-label="Comentario general"></textarea>
+        <div class="fila-datos">
+          <div><label>Tu nombre <span class="opcional">(si gustas)</span></label><input type="text" aria-label="Nombre (opcional)"></div>
+          <div><label>¿De dónde eres? <span class="opcional">(si gustas)</span></label><input type="text" aria-label="Localidad (opcional)"></div>
+        </div>
+        <button class="btn btn-agua" data-envia-comentario>Enviar</button>
+        <div class="gracias">Se envió. ¡Gracias por participar!</div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ==================== VISTA: REGLAMENTO ==================== -->
+<div class="vista" id="vista-reglamento">
+  <div class="cabeza-mini"><div class="marco"><a class="volver" href="#inicio">← Volver al inicio</a></div></div>
+  <section>
+    <div class="marco contenido">
+      <h2 style="font-size:clamp(26px,5.5vw,34px); margin-bottom:6px;">Reglamento para visitantes del Nacimiento</h2>
+      <p class="que-se-decide">Vigente — aplica a todos por igual</p>
+
+      <p class="bloque-titulo">Horario y convivencia</p>
+      <ul class="regla-lista">
+        <li>El horario de acceso al agua es de <strong>8:00 am a 7:00 pm</strong>.</li>
+        <li>Después de las 8:00 pm, evita el ruido alto — tenemos hermosos sonidos de la naturaleza.</li>
+        <li>Nadar únicamente en la zona asignada.</li>
+        <li>Acampar únicamente en la zona asignada.</li>
+        <li>Prohibida la entrada con mascotas.</li>
+        <li>Prohibido el uso y acceso con botellas de vidrio.</li>
+        <li>Prohibido el acceso al agua en estado de ebriedad.</li>
+      </ul>
+
+      <p class="bloque-titulo">Cuidado del agua y del lugar</p>
+      <ul class="regla-lista">
+        <li>Deposita la basura en los lugares indicados.</li>
+        <li>No arrojes basura al agua.</li>
+        <li>No puedes usar shampoo ni jabones dentro del manantial.</li>
+        <li>Prohibido ingresar al agua a bebés con pañales desechables.</li>
+        <li>No defecar en áreas naturales — usa los baños asignados.</li>
+        <li>No se permite realizar fogatas en áreas naturales.</li>
+        <li>Prohibido el acceso o cruce con vehículos automotores.</li>
+        <li>Está prohibida la extracción de flora, fauna y de cualquier elemento orgánico e inorgánico.</li>
+        <li>No puedes extraer lodo de la acequia.</li>
+      </ul>
+
+      <p><strong>Cuida el manantial, árboles y animales. Somos invitadxs en su hábitat.</strong><br>Disfruta tu estancia, cuidando nuestro hogar. — Atte. Ejido Concá</p>
+
+      <div class="sellos">
+        <p>Este reglamento lo respaldan:</p>
+        <div class="chips">
+          <span class="chip">Ejido Concá</span><span class="chip">Delegación Concá</span>
+          <span class="chip">CONANP</span><span class="chip">Reserva Sierra Gorda</span>
+          <span class="chip">Ecología · Arroyo Seco</span><span class="chip">Turismo · Arroyo Seco</span>
+          <span class="chip">Policía Municipal</span><span class="chip">Protección Civil</span>
+        </div>
+      </div>
+      <p style="margin-top:24px;"><a class="btn-consulta" href="#inicio">← Volver al inicio</a></p>
+    </div>
+  </section>
+</div>
+
+<!-- ==================== VISTA: ZONIFICACIÓN ==================== -->
+<div class="vista" id="vista-zonificacion">
+  <div class="cabeza-mini"><div class="marco"><a class="volver" href="#inicio">← Volver al inicio</a></div></div>
+  <section>
+    <div class="marco contenido">
+      <h2 style="font-size:clamp(26px,5.5vw,34px); margin-bottom:6px;">Zonificación del Nacimiento</h2>
+      <p class="que-se-decide">Acordada — ordena el uso del lugar para protegerlo</p>
+      <p>El Nacimiento está ordenado en zonas, para que el disfrute de hoy no acabe con el lugar de mañana. En el mapa puedes ubicar los tres nacimientos — <strong>Acequia Madre, El Capoy y Los Limones</strong> — el Árbol Milenario, el Paseo Los Manantiales y el inicio del Parque Lineal.</p>
+      <img src="zonificacion.png" alt="Mapa de zonificación de Los Nacimientos: áreas de uso responsable (convivencia y picnic, nado y recreación, camping, estacionamiento) y áreas de conservación (revegetación, protección ecológica y protección del Árbol Milenario)" style="width:100%; border-radius:16px; border:2px solid var(--borde); margin:6px 0 22px;">
+      <p class="bloque-titulo">Zonas de uso responsable</p>
+      <ul class="regla-lista">
+        <li><strong>Convivencia y picnic:</strong> el área para estar, comer y reunirse.</li>
+        <li><strong>Nado y recreación:</strong> el área asignada y señalada para entrar al agua.</li>
+        <li><strong>Camping:</strong> las áreas asignadas para acampar, con cuota por casa de campaña.</li>
+        <li><strong>Estacionamiento:</strong> el restringido junto a los sanitarios y el público complementario sobre el camino.</li>
+      </ul>
+      <p class="bloque-titulo">Zonas de conservación</p>
+      <ul class="regla-lista">
+        <li><strong>Revegetación y protección del suelo:</strong> tramos que se están reforestando para detener la erosión y proteger el agua.</li>
+        <li><strong>Protección ecológica:</strong> áreas donde no se entra ni se extrae nada — ahí el manantial y su vida se recuperan.</li>
+        <li><strong>Protección del Árbol Milenario:</strong> un círculo de respeto alrededor del árbol más antiguo del lugar.</li>
+      </ul>
+      <p style="margin-top:24px;"><a class="btn-consulta" href="#inicio">← Volver al inicio</a></p>
+    </div>
+  </section>
+</div>
+
+<!-- ==================== VISTA: COBRO ==================== -->
+<div class="vista" id="vista-cobro">
+  <div class="cabeza-mini"><div class="marco"><a class="volver" href="#inicio">← Volver al inicio</a></div></div>
+  <section>
+    <div class="marco contenido">
+      <div class="poza"><span class="num">1</span><h2>El cobro de entrada</h2></div>
+      <p class="que-se-decide">Qué se decide — cuánto paga la gente local</p>
+      <p>Hoy los visitantes adultos pagan <strong>$50</strong>, los niños <strong>$20</strong> y la gente local <strong>$20</strong>. La cuota de los visitantes se mantiene. <strong>Lo que se decide es la cuota de la gente local.</strong> Hay tres caminos:</p>
+
+      <div class="opciones" id="opciones-cobro">
+        <div class="opcion" data-op="cuota_pareja_50">
+          <h3>Cuota pareja de $50</h3>
+          <p class="resumen">Todos pagan lo mismo, sean de aquí o visitantes.</p>
+          <div class="pyc">
+            <div class="pros"><b>A favor</b><ul>
+              <li>Sencillo: una sola tarifa, sin listas ni distinciones en la entrada.</li>
+              <li>Es el camino que más ingreso deja para mantener y mejorar el lugar.</li>
+            </ul></div>
+            <div class="contras"><b>A considerar</b><ul>
+              <li>No reconoce el vínculo del pueblo con sus manantiales.</li>
+              <li>Para las familias de aquí que van seguido, $50 por persona pesa.</li>
+            </ul></div>
+          </div>
+        </div>
+        <div class="opcion" data-op="mantener_20_local">
+          <h3>Mantener los $20 para la gente local</h3>
+          <p class="resumen">Se queda como está hoy: visitantes $50, gente local $20.</p>
+          <div class="pyc">
+            <div class="pros"><b>A favor</b><ul>
+              <li>Reconoce el arraigo, y todos aportan algo al cuidado del lugar.</li>
+              <li>Es lo que ya funciona — no cambia las costumbres de nadie.</li>
+            </ul></div>
+            <div class="contras"><b>A considerar</b><ul>
+              <li>Hay que distinguir quién es local, y siempre hay casos dudosos.</li>
+              <li>Deja menos ingreso que la cuota pareja.</li>
+            </ul></div>
+          </div>
+        </div>
+        <div class="opcion" data-op="local_no_paga">
+          <h3>La gente local no paga</h3>
+          <p class="resumen">Los visitantes pagan $50; la gente de la delegación entra libre.</p>
+          <div class="pyc">
+            <div class="pros"><b>A favor</b><ul>
+              <li>Mensaje claro: los manantiales son del pueblo.</li>
+              <li>Trato ligero en la entrada — sin cobrarle a los vecinos.</li>
+            </ul></div>
+            <div class="contras"><b>A considerar</b><ul>
+              <li>Todo el ingreso dependería del visitante, que viene por temporadas.</li>
+              <li>Sin aportación local, el cuidado recae en menos hombros.</li>
+            </ul></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="urna" data-tema="cobro">
+        <h4>¿Cuál prefieres tú?</h4>
+        <p class="nota">Esto <strong>no es la votación oficial</strong> — esa la harán los ejidatarios en la asamblea. Aquí tu opinión nos ayuda a preparar bien las propuestas.</p>
+        <div class="semillas" role="group" aria-label="Opciones de cobro"></div>
+        <button class="btn btn-maiz" data-envia-voto>Enviar mi preferencia</button>
+        <div class="gracias">Tu preferencia se envió. ¡Gracias!</div>
+      </div>
+
+      <div class="comentar" data-tema="cobro">
+        <h4>¿Qué opinas del cobro?</h4>
+        <p class="nota">Escribe lo que piensas, una duda o una idea que no esté aquí.</p>
+        <textarea placeholder="Escribe aquí tu comentario…" aria-label="Comentario sobre el cobro"></textarea>
+        <div class="fila-datos">
+          <div><label>Tu nombre <span class="opcional">(si gustas)</span></label><input type="text" aria-label="Nombre (opcional)"></div>
+          <div><label>¿De dónde eres? <span class="opcional">(si gustas)</span></label><input type="text" aria-label="Localidad (opcional)"></div>
+        </div>
+        <button class="btn btn-agua" data-envia-comentario>Enviar comentario</button>
+        <div class="gracias">Tu comentario se envió. ¡Gracias por participar!</div>
+      </div>
+      <p style="margin-top:24px;"><a class="btn-consulta" href="#inicio">← Volver al inicio</a></p>
+    </div>
+  </section>
+</div>
+
+<!-- ==================== VISTA: TEMPORADAS ==================== -->
+<div class="vista" id="vista-temporadas">
+  <div class="cabeza-mini"><div class="marco"><a class="volver" href="#inicio">← Volver al inicio</a></div></div>
+  <section>
+    <div class="marco contenido">
+      <div class="poza"><span class="num">2</span><h2>Las temporadas</h2></div>
+      <p class="que-se-decide">Qué se decide — cuándo abre y cierra el Nacimiento en el año</p>
+      <p>El horario del día ya está definido (8 am a 7 pm). La pregunta es otra: <strong>¿el lugar necesita descansar de la gente una parte del año, o no?</strong> Dos caminos:</p>
+
+      <div class="opciones">
+        <div class="opcion" data-op="todo_el_anio">
+          <h3>Abierto todo el año, con día de descanso</h3>
+          <p class="resumen">Opera las cuatro estaciones, cerrando un día fijo a la semana para limpieza y mantenimiento. El comité definiría qué día.</p>
+          <div class="pyc">
+            <div class="pros"><b>A favor</b><ul>
+              <li>No se pierde diciembre, cuando regresan los paisanos con sus familias.</li>
+              <li>El trabajo y el mantenimiento se mantienen todo el año, en dosis pequeñas.</li>
+            </ul></div>
+            <div class="contras"><b>A considerar</b><ul>
+              <li>El lugar nunca descansa por completo de la visita.</li>
+              <li>Las obras grandes son difíciles de hacer con gente adentro.</li>
+            </ul></div>
+          </div>
+        </div>
+        <div class="opcion" data-op="cierre_invierno">
+          <h3>Cerrar en invierno: diciembre, enero y febrero</h3>
+          <p class="resumen">El Nacimiento descansa tres meses y se abre entrando marzo.</p>
+          <div class="pyc">
+            <div class="pros"><b>A favor</b><ul>
+              <li>El lugar se recupera de verdad, y se reforesta en su tiempo.</li>
+              <li>Se pueden hacer las obras mayores sin visitantes.</li>
+            </ul></div>
+            <div class="contras"><b>A considerar</b><ul>
+              <li>Se pierde la visita de diciembre y de los paisanos que regresan.</li>
+              <li>Hay que resolver quién vigila el lugar mientras está cerrado.</li>
+            </ul></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="urna" data-tema="temporadas">
+        <h4>¿Cuál prefieres tú?</h4>
+        <p class="nota">Esto <strong>no es la votación oficial</strong> — esa la harán los ejidatarios en la asamblea. Aquí tu opinión nos ayuda a preparar bien las propuestas.</p>
+        <div class="semillas" role="group" aria-label="Opciones de temporadas"></div>
+        <button class="btn btn-maiz" data-envia-voto>Enviar mi preferencia</button>
+        <div class="gracias">Tu preferencia se envió. ¡Gracias!</div>
+      </div>
+
+      <div class="comentar" data-tema="temporadas">
+        <h4>¿Qué opinas de las temporadas?</h4>
+        <p class="nota">Escribe lo que piensas, una duda o una idea que no esté aquí.</p>
+        <textarea placeholder="Escribe aquí tu comentario…" aria-label="Comentario sobre las temporadas"></textarea>
+        <div class="fila-datos">
+          <div><label>Tu nombre <span class="opcional">(si gustas)</span></label><input type="text" aria-label="Nombre (opcional)"></div>
+          <div><label>¿De dónde eres? <span class="opcional">(si gustas)</span></label><input type="text" aria-label="Localidad (opcional)"></div>
+        </div>
+        <button class="btn btn-agua" data-envia-comentario>Enviar comentario</button>
+        <div class="gracias">Tu comentario se envió. ¡Gracias por participar!</div>
+      </div>
+      <p style="margin-top:24px;"><a class="btn-consulta" href="#inicio">← Volver al inicio</a></p>
+    </div>
+  </section>
+</div>
+
+<!-- ==================== VISTA: COMITÉ ==================== -->
+<div class="vista" id="vista-comite">
+  <div class="cabeza-mini"><div class="marco"><a class="volver" href="#inicio">← Volver al inicio</a></div></div>
+  <section>
+    <div class="marco contenido">
+      <div class="poza"><span class="num">3</span><h2>Un comité para los manantiales</h2></div>
+      <p class="que-se-decide">Qué se decide — sí o no a formar un comité de manejo</p>
+      <p>La propuesta: formar el <strong>Comité de Manejo de los Manantiales de Concá</strong> — un grupo permanente, nombrado por la asamblea, para que el trabajo continúe aunque cambien las mesas directivas. Reconoce el trabajo que ya se ha hecho, suma a mujeres y más personas de la comunidad, y contará con el acompañamiento de la UAQ durante los primeros dos años, con la meta de que después camine solo.</p>
+      <p><strong>De qué se encargaría:</strong> administrar los cobros · aplicar el reglamento · organizar el mantenimiento y los jornales · cuidar la reforestación · entregar cada año las cuentas y lo que sobre al ejido · gestionar apoyos del municipio y otras instituciones.</p>
+      <p><strong>Y un candado importante:</strong> cada año, con las cuentas en la mano, la asamblea decide si el comité sigue — puede ratificarlo, cambiarlo o removerlo cuando quiera.</p>
+
+      <div class="opciones">
+        <div class="opcion">
+          <div class="pyc">
+            <div class="pros"><b>A favor</b><ul>
+              <li>El cuidado del Nacimiento continúa aunque cambien las mesas directivas.</li>
+              <li>Reparte la carga entre más personas y abre la puerta a apoyos externos.</li>
+            </ul></div>
+            <div class="contras"><b>A considerar</b><ul>
+              <li>Es un compromiso de tiempo para quienes lo integren.</li>
+              <li>Exige buena coordinación con la mesa directiva del ejido.</li>
+            </ul></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="urna" data-tema="comite">
+        <h4>¿Tú qué dirías?</h4>
+        <p class="nota">Esto <strong>no es la votación oficial</strong> — esa la harán los ejidatarios en la asamblea. Aquí tu opinión nos ayuda a preparar bien las propuestas.</p>
+        <div class="semillas" role="group" aria-label="Comité: sí o no"></div>
+        <button class="btn btn-maiz" data-envia-voto>Enviar mi preferencia</button>
+        <div class="gracias">Tu preferencia se envió. ¡Gracias!</div>
+      </div>
+
+      <div class="comentar" data-tema="comite">
+        <h4>¿Qué opinas del comité?</h4>
+        <p class="nota">Por ejemplo: ¿quiénes crees que deberían integrarlo? ¿Qué le encargarías?</p>
+        <textarea placeholder="Escribe aquí tu comentario…" aria-label="Comentario sobre el comité"></textarea>
+        <div class="fila-datos">
+          <div><label>Tu nombre <span class="opcional">(si gustas)</span></label><input type="text" aria-label="Nombre (opcional)"></div>
+          <div><label>¿De dónde eres? <span class="opcional">(si gustas)</span></label><input type="text" aria-label="Localidad (opcional)"></div>
+        </div>
+        <button class="btn btn-agua" data-envia-comentario>Enviar comentario</button>
+        <div class="gracias">Tu comentario se envió. ¡Gracias por participar!</div>
+      </div>
+      <p style="margin-top:24px;"><a class="btn-consulta" href="#inicio">← Volver al inicio</a></p>
+    </div>
+  </section>
+</div>
+
+<!-- ==================== VISTA: CUENTAS ==================== -->
+<div class="vista" id="vista-cuentas">
+  <div class="cabeza-mini"><div class="marco"><a class="volver" href="#inicio">← Volver al inicio</a></div></div>
+  <section>
+    <div class="marco contenido">
+      <div class="poza"><span class="num">4</span><h2>Las cuentas, a la vista</h2></div>
+      <p class="que-se-decide">Qué se decide — sí o no a un reporte anual para toda la comunidad</p>
+      <p>La propuesta: que cada año se entregue un <strong>reporte sencillo, de una hoja</strong>, que diga cuánto entró (entradas, estacionamiento, camping, permisos de venta), en qué se gastó (jornales, limpieza, vigilancia), qué se mejoró en el lugar (obras, reforestación) y cuánto sobró. <strong>Lo que sobre no se lo queda nadie: se entrega a la tesorería del ejido</strong>, con recibo firmado. El reporte se pegaría en la delegación y en las tiendas, para que toda la comunidad lo vea.</p>
+      <p>El reporte empieza a contar <strong>a partir de este acuerdo, hacia adelante</strong> — cuentas claras desde hoy.</p>
+
+      <div class="opciones">
+        <div class="opcion">
+          <div class="pyc">
+            <div class="pros"><b>A favor</b><ul>
+              <li>Toda la comunidad — no solo quienes administran — sabrá cuánto entra y en qué se invierte.</li>
+              <li>Protege de rumores a quienes hacen el trabajo: las cuentas hablan por ellos.</li>
+            </ul></div>
+            <div class="contras"><b>A considerar</b><ul>
+              <li>Es trabajo adicional: hay que anotar entradas y salidas todo el año.</li>
+              <li>Quienes administran quedan expuestos a preguntas sobre cada gasto.</li>
+            </ul></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="urna" data-tema="cuentas">
+        <h4>¿Tú qué dirías?</h4>
+        <p class="nota">Esto <strong>no es la votación oficial</strong> — esa la harán los ejidatarios en la asamblea. Aquí tu opinión nos ayuda a preparar bien las propuestas.</p>
+        <div class="semillas" role="group" aria-label="Reporte anual: sí o no"></div>
+        <button class="btn btn-maiz" data-envia-voto>Enviar mi preferencia</button>
+        <div class="gracias">Tu preferencia se envió. ¡Gracias!</div>
+      </div>
+
+      <div class="comentar" data-tema="cuentas">
+        <h4>¿Qué opinas del reporte de cuentas?</h4>
+        <p class="nota">Por ejemplo: ¿qué te gustaría que el reporte informara?</p>
+        <textarea placeholder="Escribe aquí tu comentario…" aria-label="Comentario sobre el reporte"></textarea>
+        <div class="fila-datos">
+          <div><label>Tu nombre <span class="opcional">(si gustas)</span></label><input type="text" aria-label="Nombre (opcional)"></div>
+          <div><label>¿De dónde eres? <span class="opcional">(si gustas)</span></label><input type="text" aria-label="Localidad (opcional)"></div>
+        </div>
+        <button class="btn btn-agua" data-envia-comentario>Enviar comentario</button>
+        <div class="gracias">Tu comentario se envió. ¡Gracias por participar!</div>
+      </div>
+      <p style="margin-top:24px;"><a class="btn-consulta" href="#inicio">← Volver al inicio</a></p>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="marco">
+    <h2>La decisión se toma en la asamblea</h2>
+    <p>Todo lo que aquí opines se leerá y se tomará en cuenta para preparar la asamblea ejidal, donde los ejidatarios votarán cada punto. La fecha y el lugar se avisarán por los medios de costumbre.</p>
+    <div class="separa"></div>
+    <p>Un proceso de la comunidad de Concá, acompañado por el <a href="https://labrural.org">Laboratorio de Desarrollo Rural (LabRural)</a> · UAQ Campus Concá.</p>
+  </div>
+</footer>
+
+<script>
+/* =========================================================
+   CONFIGURACIÓN — pega aquí la URL de tu Apps Script:
+   ========================================================= */
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw2bId02ukiOR7DIviStreHqELIdER1eF9VtU7Sn4zDNjBk9DhgwMXZ97bIgzgmNvxJ4A/exec";
+
+/* ---------- Navegación entre vistas ---------- */
+const VISTAS = ["inicio","reglamento","zonificacion","cobro","temporadas","comite","cuentas"];
+function mostrarVista(){
+  const clave = (location.hash || "#inicio").replace("#","");
+  const destino = VISTAS.includes(clave) ? clave : "inicio";
+  document.querySelectorAll(".vista").forEach(v=>v.classList.remove("activa"));
+  const v = document.getElementById("vista-"+destino);
+  if(v) v.classList.add("activa");
+  window.scrollTo({top:0, behavior:"auto"});
+}
+window.addEventListener("hashchange", mostrarVista);
+mostrarVista();
+
+/* ---------- Opciones por tema (cobro se revuelve al cargar) ---------- */
+const OPCIONES = {
+  cobro: [
+    {clave:"cuota_pareja_50",  texto:"Cuota pareja de $50"},
+    {clave:"mantener_20_local",texto:"Mantener los $20 para la gente local"},
+    {clave:"local_no_paga",    texto:"La gente local no paga"}
+  ],
+  temporadas: [
+    {clave:"todo_el_anio",   texto:"Abierto todo el año, con día de descanso"},
+    {clave:"cierre_invierno",texto:"Cerrar diciembre, enero y febrero"}
+  ],
+  comite: [
+    {clave:"si_comite", texto:"Sí — que se forme el comité"},
+    {clave:"no_comite", texto:"No — que siga como hasta ahora"}
+  ],
+  cuentas: [
+    {clave:"si_reporte", texto:"Sí — que se entregue el reporte cada año"},
+    {clave:"no_reporte", texto:"No — que no se entregue"}
+  ]
+};
+
+function revolver(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+OPCIONES.cobro = revolver(OPCIONES.cobro);
+
+/* Reordenar las tarjetas de opciones de cobro según el mismo orden */
+(function(){
+  const cont = document.getElementById("opciones-cobro");
+  if(!cont) return;
+  OPCIONES.cobro.forEach(op=>{
+    const t = cont.querySelector('[data-op="'+op.clave+'"]');
+    if(t) cont.appendChild(t);
+  });
+})();
+
+/* ---------- Botones-semilla ---------- */
+document.querySelectorAll(".urna").forEach(urna=>{
+  const tema = urna.dataset.tema;
+  const cont = urna.querySelector(".semillas");
+  (OPCIONES[tema]||[]).forEach(op=>{
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "semilla";
+    b.setAttribute("aria-pressed","false");
+    b.dataset.clave = op.clave;
+    b.innerHTML = '<span class="grano" aria-hidden="true"></span>'+op.texto;
+    b.addEventListener("click",()=>{
+      cont.querySelectorAll(".semilla").forEach(x=>x.setAttribute("aria-pressed","false"));
+      b.setAttribute("aria-pressed","true");
+    });
+    cont.appendChild(b);
+  });
+});
+
+/* ---------- Envío ---------- */
+function enviar(datos){
+  if(SCRIPT_URL.includes("PEGA_AQUI")){
+    console.warn("SCRIPT_URL sin configurar — dato no enviado:", datos);
+    return Promise.resolve("sin-conexion");
+  }
+  return fetch(SCRIPT_URL, {method:"POST", mode:"no-cors", body:new URLSearchParams(datos)});
+}
+
+document.querySelectorAll("[data-envia-voto]").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    const urna = btn.closest(".urna");
+    const sel = urna.querySelector('.semilla[aria-pressed="true"]');
+    if(!sel){
+      const s = urna.querySelector(".semillas");
+      s.style.outline="3px solid var(--maiz)";
+      setTimeout(()=>{s.style.outline="";},1200);
+      return;
+    }
+    btn.disabled = true;
+    enviar({
+      tipo:"voto", tema:urna.dataset.tema, opcion:sel.dataset.clave,
+      comentario:"", nombre:"", localidad:"",
+      fecha:new Date().toISOString()
+    }).finally(()=>{
+      urna.querySelector(".gracias").classList.add("ver");
+      btn.textContent = "Preferencia enviada";
+    });
+  });
+});
+
+document.querySelectorAll("[data-envia-comentario]").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    const caja = btn.closest(".comentar");
+    const texto = caja.querySelector("textarea").value.trim();
+    if(!texto){ caja.querySelector("textarea").focus(); return; }
+    const inputs = caja.querySelectorAll("input[type=text]");
+    btn.disabled = true;
+    enviar({
+      tipo:"comentario", tema:caja.dataset.tema, opcion:"",
+      comentario:texto,
+      nombre:(inputs[0]?inputs[0].value.trim():""),
+      localidad:(inputs[1]?inputs[1].value.trim():""),
+      fecha:new Date().toISOString()
+    }).finally(()=>{
+      caja.querySelector(".gracias").classList.add("ver");
+      btn.textContent = "Enviado";
+    });
+  });
+});
+</script>
+</body>
+</html>
