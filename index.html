@@ -144,6 +144,40 @@
   /* Para colocar el mapa de zonificación: sustituir el div.mapa-pendiente por
      <img src="zonificacion.png" alt="Mapa de zonas de los nacimientos" style="width:100%; border-radius:16px;"> */
 
+  /* ============ TABLA DE REGLAS (punto 1) ============ */
+  .aviso-reglas{
+    background:var(--agua-luz); border-left:5px solid var(--agua); border-radius:12px;
+    padding:16px 18px; font-size:18px; margin:6px 0 22px;
+  }
+  .regla{
+    background:var(--card); border:2px solid var(--borde); border-left:8px solid #3E7D53;
+    border-radius:14px; padding:16px 18px; margin-bottom:12px;
+  }
+  .regla.rechazada{border-left-color:#B26B2C; background:#FDF6EE;}
+  .regla-txt{font-size:18px; line-height:1.5; margin-bottom:12px;}
+  .badge-ley{
+    display:inline-block; background:#EAF5EC; color:#2C5E3D; border:1.5px solid #8FBF9E;
+    border-radius:999px; font-size:14px; font-weight:700; padding:3px 12px; margin-left:6px;
+    white-space:nowrap;
+  }
+  .regla-btns{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+  .tog{
+    font-family:inherit; font-size:17px; font-weight:700; cursor:pointer; min-height:52px;
+    border-radius:10px; border:2px solid var(--borde); background:#fff; color:#6B7A75;
+    display:flex; align-items:center; justify-content:center; gap:8px;
+  }
+  .tog.si[aria-pressed="true"]{background:#EAF5EC; border-color:#3E7D53; color:#2C5E3D;}
+  .tog.no[aria-pressed="true"]{background:#FBE9DA; border-color:#B26B2C; color:#8A5220;}
+  .porque{display:none; margin-top:12px;}
+  .regla.rechazada .porque{display:block;}
+  .porque textarea{min-height:80px; margin-bottom:0; font-size:17px;}
+  .caja-nuevas{
+    background:#FFF9EA; border:2px solid var(--maiz); border-radius:16px;
+    padding:22px 20px; margin:26px 0 18px;
+  }
+  .caja-nuevas h4{font-family:'Fraunces',serif; font-size:21px; color:var(--maiz-osc); margin-bottom:6px;}
+  .caja-nuevas .nota{font-size:16px; color:#6B5A2C; margin-bottom:14px;}
+
   /* ============ OPCIONES ============ */
   .opciones{display:flex; flex-direction:column; gap:18px; margin:10px 0 26px;}
   .opcion{
@@ -218,6 +252,61 @@
   }
   .gracias.ver{display:block;}
 
+  /* ============ NAVEGACIÓN SECUENCIAL ============ */
+  .nav-sig{
+    background:var(--card); border:2px solid var(--borde); border-radius:16px;
+    padding:20px; margin-top:32px;
+  }
+  .nav-paso{
+    font-size:15px; letter-spacing:.14em; text-transform:uppercase; font-weight:700;
+    color:var(--agua); margin-bottom:12px;
+  }
+  .nav-fila{display:flex; flex-direction:column; gap:10px;}
+  @media(min-width:560px){ .nav-fila{flex-direction:row;} }
+  .nav-btn{
+    display:flex; align-items:center; justify-content:center; gap:8px; text-align:center;
+    border-radius:12px; padding:15px 20px; min-height:56px; font-weight:700; font-size:18px;
+    text-decoration:none; flex:1;
+  }
+  .nav-btn.principal{background:var(--sabino); color:#fff;}
+  .nav-btn.principal:hover{background:#0F2E29;}
+  .nav-btn.secundario{background:#fff; color:var(--sabino); border:2px solid var(--sabino);}
+  .nav-btn.secundario:hover{background:var(--agua-luz);}
+
+  /* palomita de avance en las tarjetas del inicio */
+  .tarjeta-punto .listo{
+    display:none; align-items:center; gap:6px; background:#EAF5EC; color:#2C5E3D;
+    border:1.5px solid #8FBF9E; border-radius:999px; font-size:15px; font-weight:700;
+    padding:4px 12px; margin-bottom:10px;
+  }
+  .tarjeta-punto.respondido{border-color:#8FBF9E; background:#F7FCF8;}
+  .tarjeta-punto.respondido .listo{display:inline-flex;}
+
+  /* saltos entre bloques del reglamento */
+  .saltos{display:flex; flex-wrap:wrap; gap:10px; margin:0 0 22px;}
+  .salto{
+    font-family:inherit; font-size:17px; font-weight:700; cursor:pointer;
+    background:#fff; color:var(--sabino); border:2px solid var(--sabino);
+    border-radius:999px; padding:11px 18px; min-height:48px;
+  }
+  .salto:hover{background:var(--sabino); color:#fff;}
+
+  /* barra fija del reglamento */
+  .barra-regl{
+    position:fixed; left:0; right:0; bottom:0; z-index:50;
+    background:#fff; border-top:3px solid var(--maiz);
+    box-shadow:0 -4px 16px rgba(23,64,58,.14);
+    padding:12px 18px; display:none; align-items:center; justify-content:space-between; gap:14px;
+  }
+  .barra-regl.ver{display:flex;}
+  .barra-regl .conteo{font-size:17px; font-weight:700; color:var(--maiz-osc); line-height:1.3;}
+  .barra-regl button{
+    font-family:inherit; font-size:17px; font-weight:700; cursor:pointer; white-space:nowrap;
+    background:var(--sabino); color:#fff; border:none; border-radius:10px;
+    padding:13px 18px; min-height:50px;
+  }
+  body.con-barra{padding-bottom:104px;}
+
   /* ============ PIE ============ */
   footer{background:var(--sabino); color:#DCE9E6; padding:40px 22px; font-size:17px;}
   footer h2{color:var(--papel); font-size:26px; margin-bottom:10px;}
@@ -244,23 +333,12 @@
   <section class="piso">
     <div class="marco contenido">
       <h2>Lo que ya está acordado</h2>
-      <p class="sub">Esto no se vota — es el punto de partida, respaldado por la ley y por acuerdos anteriores:</p>
+      <p class="sub">Esto no se vota — es el punto de partida:</p>
       <ul>
         <li><strong>Zonificación y restauración.</strong> Los nacimientos tienen zonas definidas de uso responsable (picnic, nado, camping, estacionamiento) y de conservación (revegetación, protección ecológica y del Árbol Milenario).</li>
-        <li><strong>El reglamento para visitantes</strong> sigue vigente y aplica a todas las personas por igual, incluido el horario de acceso al agua: de 8 de la mañana a 7 de la tarde.</li>
       </ul>
       <div class="consultas">
-        <a class="btn-consulta" href="#reglamento">📄 Consultar el reglamento</a>
         <a class="btn-consulta" href="#zonificacion">🗺️ Ver la zonificación</a>
-      </div>
-      <div class="sellos">
-        <p>El reglamento de los nacimientos lo respaldan:</p>
-        <div class="chips">
-          <span class="chip">Ejido Concá</span><span class="chip">Delegación Concá</span>
-          <span class="chip">CONANP</span><span class="chip">Reserva Sierra Gorda</span>
-          <span class="chip">Ecología · Arroyo Seco</span><span class="chip">Turismo · Arroyo Seco</span>
-          <span class="chip">Policía Municipal</span><span class="chip">Protección Civil</span>
-        </div>
       </div>
     </div>
   </section>
@@ -270,26 +348,37 @@
       <h2>Los cuatro puntos que se votarán</h2>
       <p class="sub">Entra a cada uno, conoce las opciones con calma y deja tu opinión. Puedes empezar por el que quieras.</p>
       <div class="tarjetas-puntos">
-        <a class="tarjeta-punto" href="#cobro">
+        <a class="tarjeta-punto" href="#reglamento">
+          <span class="listo">✓ Ya opinaste</span>
           <span class="num-chico">1</span>
+          <h3>El reglamento</h3>
+          <p>¿Qué reglas se quedan como están, cuáles habría que cambiar y cuáles faltan?</p>
+          <span class="entra">Revisar las 16 reglas →</span>
+        </a>
+        <a class="tarjeta-punto" href="#cobro">
+          <span class="listo">✓ Ya opinaste</span>
+          <span class="num-chico">2</span>
           <h3>El cobro de entrada</h3>
           <p>¿Cuánto debe pagar la gente local por entrar a los nacimientos?</p>
           <span class="entra">Conocer las 3 opciones →</span>
         </a>
         <a class="tarjeta-punto" href="#temporadas">
-          <span class="num-chico">2</span>
+          <span class="listo">✓ Ya opinaste</span>
+          <span class="num-chico">3</span>
           <h3>Las temporadas</h3>
           <p>¿Abrir todo el año, o cerrar en invierno para que el lugar descanse?</p>
           <span class="entra">Conocer las 2 opciones →</span>
         </a>
         <a class="tarjeta-punto" href="#comite">
-          <span class="num-chico">3</span>
+          <span class="listo">✓ Ya opinaste</span>
+          <span class="num-chico">4</span>
           <h3>Un comité para los nacimientos</h3>
           <p>¿Formar un comité que se encargue del cuidado y la administración? ¿Y quiénes lo integrarían?</p>
           <span class="entra">Conocer las 3 opciones →</span>
         </a>
         <a class="tarjeta-punto" href="#cuentas">
-          <span class="num-chico">4</span>
+          <span class="listo">✓ Ya opinaste</span>
+          <span class="num-chico">5</span>
           <h3>El trabajo y las mejoras, a la vista</h3>
           <p>¿Entregar cada año un informe de los jornales pagados y las mejoras hechas?</p>
           <span class="entra">Conocer la propuesta →</span>
@@ -321,37 +410,197 @@
   <div class="cabeza-mini"><div class="marco"><a class="volver" href="#inicio">← Volver al inicio</a></div></div>
   <section>
     <div class="marco contenido">
-      <h2 style="font-size:clamp(26px,5.5vw,34px); margin-bottom:6px;">Reglamento para visitantes de los nacimientos</h2>
-      <p class="que-se-decide">Vigente — aplica a todas las personas por igual</p>
+      <div class="poza"><span class="num">1</span><h2>El reglamento</h2></div>
+      <p class="que-se-decide">Qué se decide — cuáles reglas se quedan, cuáles cambian y cuáles faltan</p>
+      <p>Estas <strong>16 reglas ya se aplican hoy</strong> en los nacimientos. Por eso vienen marcadas como <strong>"De acuerdo"</strong>: márcanos solamente las que <strong>no</strong> te parezcan, y dinos por qué. Al final puedes proponer reglas nuevas.</p>
+      <div class="aviso-reglas">Algunas reglas llevan la marca <span class="badge-ley">Norma de la Reserva</span>: vienen de la normativa del área natural protegida y de protección civil, así que no dependen del ejido — pero tu opinión sobre cómo se aplican sí es útil.</div>
+      <div class="saltos">
+        <button type="button" class="salto" data-ir="bloque-convivencia">Horario y convivencia</button>
+        <button type="button" class="salto" data-ir="bloque-agua">Cuidado del agua y del lugar</button>
+      </div>
 
-      <p class="bloque-titulo">Horario y convivencia</p>
-      <ul class="regla-lista">
-        <li>El horario de acceso al agua es de <strong>8:00 am a 7:00 pm</strong>.</li>
-        <li>Después de las 8:00 pm, evita el ruido alto — tenemos hermosos sonidos de la naturaleza.</li>
-        <li>Nadar únicamente en la zona asignada.</li>
-        <li>Acampar únicamente en la zona asignada.</li>
-        <li>Prohibida la entrada con mascotas.</li>
-        <li>Prohibido el uso y acceso con botellas de vidrio.</li>
-        <li>Prohibido el acceso al agua en estado de ebriedad.</li>
-      </ul>
+      <p class="bloque-titulo" id="bloque-convivencia">Horario y convivencia</p>
+      <div class="regla" data-id="R01" data-corta="Horario 8am-7pm">
+        <div class="regla-txt">El horario de acceso al agua es de <strong>8:00 am a 7:00 pm</strong>.</div>
+        <div class="regla-btns">
+          <button type="button" class="tog si" aria-pressed="true" aria-label="De acuerdo con: Horario 8am-7pm">✓ De acuerdo</button>
+          <button type="button" class="tog no" aria-pressed="false" aria-label="No de acuerdo con: Horario 8am-7pm">✗ No estoy de acuerdo</button>
+        </div>
+        <div class="porque">
+          <textarea placeholder="¿Por qué? ¿Cómo la cambiarías?" aria-label="Motivo para Horario 8am-7pm"></textarea>
+        </div>
+      </div>
+      <div class="regla" data-id="R02" data-corta="Ruido después de las 8pm">
+        <div class="regla-txt">Después de las 8:00 pm, evita el ruido alto — tenemos hermosos sonidos de la naturaleza.</div>
+        <div class="regla-btns">
+          <button type="button" class="tog si" aria-pressed="true" aria-label="De acuerdo con: Ruido después de las 8pm">✓ De acuerdo</button>
+          <button type="button" class="tog no" aria-pressed="false" aria-label="No de acuerdo con: Ruido después de las 8pm">✗ No estoy de acuerdo</button>
+        </div>
+        <div class="porque">
+          <textarea placeholder="¿Por qué? ¿Cómo la cambiarías?" aria-label="Motivo para Ruido después de las 8pm"></textarea>
+        </div>
+      </div>
+      <div class="regla" data-id="R03" data-corta="Nadar en zona asignada">
+        <div class="regla-txt">Nadar únicamente en la zona asignada.</div>
+        <div class="regla-btns">
+          <button type="button" class="tog si" aria-pressed="true" aria-label="De acuerdo con: Nadar en zona asignada">✓ De acuerdo</button>
+          <button type="button" class="tog no" aria-pressed="false" aria-label="No de acuerdo con: Nadar en zona asignada">✗ No estoy de acuerdo</button>
+        </div>
+        <div class="porque">
+          <textarea placeholder="¿Por qué? ¿Cómo la cambiarías?" aria-label="Motivo para Nadar en zona asignada"></textarea>
+        </div>
+      </div>
+      <div class="regla" data-id="R04" data-corta="Acampar en zona asignada">
+        <div class="regla-txt">Acampar únicamente en la zona asignada.</div>
+        <div class="regla-btns">
+          <button type="button" class="tog si" aria-pressed="true" aria-label="De acuerdo con: Acampar en zona asignada">✓ De acuerdo</button>
+          <button type="button" class="tog no" aria-pressed="false" aria-label="No de acuerdo con: Acampar en zona asignada">✗ No estoy de acuerdo</button>
+        </div>
+        <div class="porque">
+          <textarea placeholder="¿Por qué? ¿Cómo la cambiarías?" aria-label="Motivo para Acampar en zona asignada"></textarea>
+        </div>
+      </div>
+      <div class="regla" data-id="R05" data-corta="Sin mascotas">
+        <div class="regla-txt">Prohibida la entrada con mascotas.</div>
+        <div class="regla-btns">
+          <button type="button" class="tog si" aria-pressed="true" aria-label="De acuerdo con: Sin mascotas">✓ De acuerdo</button>
+          <button type="button" class="tog no" aria-pressed="false" aria-label="No de acuerdo con: Sin mascotas">✗ No estoy de acuerdo</button>
+        </div>
+        <div class="porque">
+          <textarea placeholder="¿Por qué? ¿Cómo la cambiarías?" aria-label="Motivo para Sin mascotas"></textarea>
+        </div>
+      </div>
+      <div class="regla" data-id="R06" data-corta="Sin vidrio">
+        <div class="regla-txt">Prohibido el uso y acceso con botellas de vidrio.</div>
+        <div class="regla-btns">
+          <button type="button" class="tog si" aria-pressed="true" aria-label="De acuerdo con: Sin vidrio">✓ De acuerdo</button>
+          <button type="button" class="tog no" aria-pressed="false" aria-label="No de acuerdo con: Sin vidrio">✗ No estoy de acuerdo</button>
+        </div>
+        <div class="porque">
+          <textarea placeholder="¿Por qué? ¿Cómo la cambiarías?" aria-label="Motivo para Sin vidrio"></textarea>
+        </div>
+      </div>
+      <div class="regla" data-id="R07" data-corta="Sin ebriedad en el agua">
+        <div class="regla-txt">Prohibido el acceso al agua en estado de ebriedad.</div>
+        <div class="regla-btns">
+          <button type="button" class="tog si" aria-pressed="true" aria-label="De acuerdo con: Sin ebriedad en el agua">✓ De acuerdo</button>
+          <button type="button" class="tog no" aria-pressed="false" aria-label="No de acuerdo con: Sin ebriedad en el agua">✗ No estoy de acuerdo</button>
+        </div>
+        <div class="porque">
+          <textarea placeholder="¿Por qué? ¿Cómo la cambiarías?" aria-label="Motivo para Sin ebriedad en el agua"></textarea>
+        </div>
+      </div>
+      <p class="bloque-titulo" id="bloque-agua">Cuidado del agua y del lugar</p>
+      <div class="regla" data-id="R08" data-corta="Basura en su lugar">
+        <div class="regla-txt">Deposita la basura en los lugares indicados.</div>
+        <div class="regla-btns">
+          <button type="button" class="tog si" aria-pressed="true" aria-label="De acuerdo con: Basura en su lugar">✓ De acuerdo</button>
+          <button type="button" class="tog no" aria-pressed="false" aria-label="No de acuerdo con: Basura en su lugar">✗ No estoy de acuerdo</button>
+        </div>
+        <div class="porque">
+          <textarea placeholder="¿Por qué? ¿Cómo la cambiarías?" aria-label="Motivo para Basura en su lugar"></textarea>
+        </div>
+      </div>
+      <div class="regla" data-id="R09" data-corta="Sin basura al agua">
+        <div class="regla-txt">No arrojes basura al agua. <span class="badge-ley">Norma de la Reserva</span></div>
+        <div class="regla-btns">
+          <button type="button" class="tog si" aria-pressed="true" aria-label="De acuerdo con: Sin basura al agua">✓ De acuerdo</button>
+          <button type="button" class="tog no" aria-pressed="false" aria-label="No de acuerdo con: Sin basura al agua">✗ No estoy de acuerdo</button>
+        </div>
+        <div class="porque">
+          <textarea placeholder="¿Por qué? ¿Cómo la cambiarías?" aria-label="Motivo para Sin basura al agua"></textarea>
+        </div>
+      </div>
+      <div class="regla" data-id="R10" data-corta="Sin jabones">
+        <div class="regla-txt">No puedes usar shampoo ni jabones dentro del manantial.</div>
+        <div class="regla-btns">
+          <button type="button" class="tog si" aria-pressed="true" aria-label="De acuerdo con: Sin jabones">✓ De acuerdo</button>
+          <button type="button" class="tog no" aria-pressed="false" aria-label="No de acuerdo con: Sin jabones">✗ No estoy de acuerdo</button>
+        </div>
+        <div class="porque">
+          <textarea placeholder="¿Por qué? ¿Cómo la cambiarías?" aria-label="Motivo para Sin jabones"></textarea>
+        </div>
+      </div>
+      <div class="regla" data-id="R11" data-corta="Sin pañales desechables">
+        <div class="regla-txt">Prohibido ingresar al agua a bebés con pañales desechables.</div>
+        <div class="regla-btns">
+          <button type="button" class="tog si" aria-pressed="true" aria-label="De acuerdo con: Sin pañales desechables">✓ De acuerdo</button>
+          <button type="button" class="tog no" aria-pressed="false" aria-label="No de acuerdo con: Sin pañales desechables">✗ No estoy de acuerdo</button>
+        </div>
+        <div class="porque">
+          <textarea placeholder="¿Por qué? ¿Cómo la cambiarías?" aria-label="Motivo para Sin pañales desechables"></textarea>
+        </div>
+      </div>
+      <div class="regla" data-id="R12" data-corta="Usar los baños">
+        <div class="regla-txt">No defecar en áreas naturales — usa los baños asignados.</div>
+        <div class="regla-btns">
+          <button type="button" class="tog si" aria-pressed="true" aria-label="De acuerdo con: Usar los baños">✓ De acuerdo</button>
+          <button type="button" class="tog no" aria-pressed="false" aria-label="No de acuerdo con: Usar los baños">✗ No estoy de acuerdo</button>
+        </div>
+        <div class="porque">
+          <textarea placeholder="¿Por qué? ¿Cómo la cambiarías?" aria-label="Motivo para Usar los baños"></textarea>
+        </div>
+      </div>
+      <div class="regla" data-id="R13" data-corta="Sin fogatas">
+        <div class="regla-txt">No se permite realizar fogatas en áreas naturales. <span class="badge-ley">Norma de la Reserva</span></div>
+        <div class="regla-btns">
+          <button type="button" class="tog si" aria-pressed="true" aria-label="De acuerdo con: Sin fogatas">✓ De acuerdo</button>
+          <button type="button" class="tog no" aria-pressed="false" aria-label="No de acuerdo con: Sin fogatas">✗ No estoy de acuerdo</button>
+        </div>
+        <div class="porque">
+          <textarea placeholder="¿Por qué? ¿Cómo la cambiarías?" aria-label="Motivo para Sin fogatas"></textarea>
+        </div>
+      </div>
+      <div class="regla" data-id="R14" data-corta="Sin vehículos">
+        <div class="regla-txt">Prohibido el acceso o cruce con vehículos automotores. <span class="badge-ley">Norma de la Reserva</span></div>
+        <div class="regla-btns">
+          <button type="button" class="tog si" aria-pressed="true" aria-label="De acuerdo con: Sin vehículos">✓ De acuerdo</button>
+          <button type="button" class="tog no" aria-pressed="false" aria-label="No de acuerdo con: Sin vehículos">✗ No estoy de acuerdo</button>
+        </div>
+        <div class="porque">
+          <textarea placeholder="¿Por qué? ¿Cómo la cambiarías?" aria-label="Motivo para Sin vehículos"></textarea>
+        </div>
+      </div>
+      <div class="regla" data-id="R15" data-corta="Sin extracción de flora y fauna">
+        <div class="regla-txt">Está prohibida la extracción de flora, fauna y de cualquier elemento orgánico e inorgánico. <span class="badge-ley">Norma de la Reserva</span></div>
+        <div class="regla-btns">
+          <button type="button" class="tog si" aria-pressed="true" aria-label="De acuerdo con: Sin extracción de flora y fauna">✓ De acuerdo</button>
+          <button type="button" class="tog no" aria-pressed="false" aria-label="No de acuerdo con: Sin extracción de flora y fauna">✗ No estoy de acuerdo</button>
+        </div>
+        <div class="porque">
+          <textarea placeholder="¿Por qué? ¿Cómo la cambiarías?" aria-label="Motivo para Sin extracción de flora y fauna"></textarea>
+        </div>
+      </div>
+      <div class="regla" data-id="R16" data-corta="Sin extraer lodo">
+        <div class="regla-txt">No puedes extraer lodo de la acequia. <span class="badge-ley">Norma de la Reserva</span></div>
+        <div class="regla-btns">
+          <button type="button" class="tog si" aria-pressed="true" aria-label="De acuerdo con: Sin extraer lodo">✓ De acuerdo</button>
+          <button type="button" class="tog no" aria-pressed="false" aria-label="No de acuerdo con: Sin extraer lodo">✗ No estoy de acuerdo</button>
+        </div>
+        <div class="porque">
+          <textarea placeholder="¿Por qué? ¿Cómo la cambiarías?" aria-label="Motivo para Sin extraer lodo"></textarea>
+        </div>
+      </div>
 
-      <p class="bloque-titulo">Cuidado del agua y del lugar</p>
-      <ul class="regla-lista">
-        <li>Deposita la basura en los lugares indicados.</li>
-        <li>No arrojes basura al agua.</li>
-        <li>No puedes usar shampoo ni jabones dentro del manantial.</li>
-        <li>Prohibido ingresar al agua a bebés con pañales desechables.</li>
-        <li>No defecar en áreas naturales — usa los baños asignados.</li>
-        <li>No se permite realizar fogatas en áreas naturales.</li>
-        <li>Prohibido el acceso o cruce con vehículos automotores.</li>
-        <li>Está prohibida la extracción de flora, fauna y de cualquier elemento orgánico e inorgánico.</li>
-        <li>No puedes extraer lodo de la acequia.</li>
-      </ul>
+      <div class="caja-nuevas">
+        <h4>¿Falta alguna regla?</h4>
+        <p class="nota">Escribe las reglas que crees que hacen falta, una por renglón.</p>
+        <textarea id="reglas-nuevas" placeholder="Por ejemplo: dónde se pueden poner los puestos de venta…" aria-label="Reglas nuevas que propones"></textarea>
+      </div>
 
-      <p><strong>Cuida el manantial, árboles y animales. Somos invitadxs en su hábitat.</strong><br>Disfruta tu estancia, cuidando nuestro hogar. — Atte. Ejido Concá</p>
+      <div class="comentar">
+        <div class="fila-datos">
+          <div><label>Tu nombre <span class="opcional">(si gustas)</span></label><input type="text" id="regl-nombre" aria-label="Nombre (opcional)"></div>
+          <div><label>¿De dónde eres? <span class="opcional">(si gustas)</span></label><input type="text" id="regl-localidad" aria-label="Localidad (opcional)"></div>
+        </div>
+        <button class="btn btn-agua" id="enviar-reglamento">Enviar mi revisión del reglamento</button>
+        <div class="gracias" id="gracias-reglamento">Tu revisión se envió. ¡Gracias por participar!</div>
+      </div>
+
+      <p style="margin-top:26px;"><strong>Cuida el manantial, árboles y animales. Somos invitadxs en su hábitat.</strong><br>Disfruta tu estancia, cuidando nuestro hogar. — Atte. Ejido Concá</p>
 
       <div class="sellos">
-        <p>Este reglamento lo respaldan:</p>
+        <p>El reglamento vigente lo respaldan:</p>
         <div class="chips">
           <span class="chip">Ejido Concá</span><span class="chip">Delegación Concá</span>
           <span class="chip">CONANP</span><span class="chip">Reserva Sierra Gorda</span>
@@ -359,7 +608,13 @@
           <span class="chip">Policía Municipal</span><span class="chip">Protección Civil</span>
         </div>
       </div>
-      <p style="margin-top:24px;"><a class="btn-consulta" href="#inicio">← Volver al inicio</a></p>
+      <div class="nav-sig">
+        <p class="nav-paso">Punto 1 de 5</p>
+        <div class="nav-fila">
+          <a class="nav-btn principal" href="#cobro">Siguiente: El cobro de entrada →</a>
+          <a class="nav-btn secundario" href="#inicio">← Volver al inicio</a>
+        </div>
+      </div>
     </div>
   </section>
 </div>
@@ -396,7 +651,7 @@
   <div class="cabeza-mini"><div class="marco"><a class="volver" href="#inicio">← Volver al inicio</a></div></div>
   <section>
     <div class="marco contenido">
-      <div class="poza"><span class="num">1</span><h2>El cobro de entrada</h2></div>
+      <div class="poza"><span class="num">2</span><h2>El cobro de entrada</h2></div>
       <p class="que-se-decide">Qué se decide — cuánto paga la gente local</p>
       <p>Hoy las personas visitantes adultas pagan <strong>$50</strong>, las niñas y niños <strong>$20</strong> y la gente local <strong>$20</strong>. La cuota de quienes vienen de fuera se mantiene. <strong>Lo que se decide es la cuota de la gente local.</strong> Hay tres caminos:</p>
       <p style="font-size:17px; background:var(--agua-luz); border-radius:12px; padding:14px 16px;">Cuando aquí se dice <strong>gente local</strong>, se entiende a quienes pertenecen a la delegación de Concá — Concá, El Crucero, El Sabinito, Las Trancas y Mesa de Palo Blanco —, incluidas las personas que se fueron a trabajar fuera y regresan.</p>
@@ -465,7 +720,13 @@
         <button class="btn btn-agua" data-envia-comentario>Enviar comentario</button>
         <div class="gracias">Tu comentario se envió. ¡Gracias por participar!</div>
       </div>
-      <p style="margin-top:24px;"><a class="btn-consulta" href="#inicio">← Volver al inicio</a></p>
+      <div class="nav-sig">
+        <p class="nav-paso">Punto 2 de 5</p>
+        <div class="nav-fila">
+          <a class="nav-btn principal" href="#temporadas">Siguiente: Las temporadas →</a>
+          <a class="nav-btn secundario" href="#inicio">← Volver al inicio</a>
+        </div>
+      </div>
     </div>
   </section>
 </div>
@@ -475,7 +736,7 @@
   <div class="cabeza-mini"><div class="marco"><a class="volver" href="#inicio">← Volver al inicio</a></div></div>
   <section>
     <div class="marco contenido">
-      <div class="poza"><span class="num">2</span><h2>Las temporadas</h2></div>
+      <div class="poza"><span class="num">3</span><h2>Las temporadas</h2></div>
       <p class="que-se-decide">Qué se decide — cuándo abren y cierran los nacimientos en el año</p>
       <p>El horario del día ya está definido (8 am a 7 pm). La pregunta es otra: <strong>¿el lugar necesita descansar de la gente una parte del año, o no?</strong> Dos caminos:</p>
 
@@ -529,7 +790,13 @@
         <button class="btn btn-agua" data-envia-comentario>Enviar comentario</button>
         <div class="gracias">Tu comentario se envió. ¡Gracias por participar!</div>
       </div>
-      <p style="margin-top:24px;"><a class="btn-consulta" href="#inicio">← Volver al inicio</a></p>
+      <div class="nav-sig">
+        <p class="nav-paso">Punto 3 de 5</p>
+        <div class="nav-fila">
+          <a class="nav-btn principal" href="#comite">Siguiente: Un comité para los nacimientos →</a>
+          <a class="nav-btn secundario" href="#inicio">← Volver al inicio</a>
+        </div>
+      </div>
     </div>
   </section>
 </div>
@@ -539,7 +806,7 @@
   <div class="cabeza-mini"><div class="marco"><a class="volver" href="#inicio">← Volver al inicio</a></div></div>
   <section>
     <div class="marco contenido">
-      <div class="poza"><span class="num">3</span><h2>Un comité para los nacimientos</h2></div>
+      <div class="poza"><span class="num">4</span><h2>Un comité para los nacimientos</h2></div>
       <p class="que-se-decide">Qué se decide — si se forma un comité de manejo y quiénes lo integran</p>
       <p>Hoy no hay un comité: <strong>cada mesa directiva define cómo se trabaja</strong> en los nacimientos durante su periodo. Lo que se decide es si conviene formar un <strong>Comité de Manejo de los Nacimientos de Concá</strong>, nombrado por la asamblea, que continúe aunque cambien las mesas directivas — y, si se forma, quiénes lo integrarían.</p>
       <p><strong>De qué se encargaría:</strong> administrar los cobros · aplicar el reglamento · organizar el mantenimiento y los jornales · cuidar la reforestación · entregar cada año el informe de trabajos y mejoras · gestionar apoyos del municipio y otras instituciones.</p>
@@ -613,7 +880,13 @@
         <button class="btn btn-agua" data-envia-comentario>Enviar comentario</button>
         <div class="gracias">Tu comentario se envió. ¡Gracias por participar!</div>
       </div>
-      <p style="margin-top:24px;"><a class="btn-consulta" href="#inicio">← Volver al inicio</a></p>
+      <div class="nav-sig">
+        <p class="nav-paso">Punto 4 de 5</p>
+        <div class="nav-fila">
+          <a class="nav-btn principal" href="#cuentas">Siguiente: El trabajo y las mejoras →</a>
+          <a class="nav-btn secundario" href="#inicio">← Volver al inicio</a>
+        </div>
+      </div>
     </div>
   </section>
 </div>
@@ -623,7 +896,7 @@
   <div class="cabeza-mini"><div class="marco"><a class="volver" href="#inicio">← Volver al inicio</a></div></div>
   <section>
     <div class="marco contenido">
-      <div class="poza"><span class="num">4</span><h2>El trabajo y las mejoras, a la vista</h2></div>
+      <div class="poza"><span class="num">5</span><h2>El trabajo y las mejoras, a la vista</h2></div>
       <p class="que-se-decide">Qué se decide — sí o no a un informe anual para toda la comunidad</p>
       <p>La propuesta: que cada año se entregue un <strong>informe sencillo, de una hoja</strong>, que muestre dos cosas:</p>
       <p><strong>1. Cuánto se pagó en jornales</strong> a quienes trabajan en los nacimientos — limpieza, vigilancia, recolección de basura, mantenimiento.</p>
@@ -664,7 +937,13 @@
         <button class="btn btn-agua" data-envia-comentario>Enviar comentario</button>
         <div class="gracias">Tu comentario se envió. ¡Gracias por participar!</div>
       </div>
-      <p style="margin-top:24px;"><a class="btn-consulta" href="#inicio">← Volver al inicio</a></p>
+      <div class="nav-sig">
+        <p class="nav-paso">Punto 5 de 5 — ya los recorriste todos</p>
+        <p style="font-size:17px; margin-bottom:14px;">Al final del inicio hay un espacio para decirnos cualquier otra cosa que quieras compartir.</p>
+        <div class="nav-fila">
+          <a class="nav-btn principal" href="#inicio">← Volver al inicio</a>
+        </div>
+      </div>
     </div>
   </section>
 </div>
@@ -677,6 +956,11 @@
     <p>Un proceso de la comunidad de Concá, acompañado por el <a href="https://labrural.org">Laboratorio de Desarrollo Rural (LabRural)</a> · UAQ Campus Concá.</p>
   </div>
 </footer>
+
+<div class="barra-regl" id="barra-regl">
+  <span class="conteo" id="barra-conteo"></span>
+  <button type="button" id="barra-enviar">Enviar revisión</button>
+</div>
 
 <script>
 /* =========================================================
@@ -693,9 +977,9 @@ function mostrarVista(){
   const v = document.getElementById("vista-"+destino);
   if(v) v.classList.add("activa");
   window.scrollTo({top:0, behavior:"auto"});
+  if(typeof actualizarBarra === "function") actualizarBarra();
 }
 window.addEventListener("hashchange", mostrarVista);
-mostrarVista();
 
 /* ---------- Opciones por tema (cobro se revuelve al cargar) ---------- */
 const OPCIONES = {
@@ -785,9 +1069,91 @@ document.querySelectorAll("[data-envia-voto]").forEach(btn=>{
     }).finally(()=>{
       urna.querySelector(".gracias").classList.add("ver");
       btn.textContent = "Preferencia enviada";
+      marcarRespondido(urna.dataset.tema);
     });
   });
 });
+
+/* ---------- Avance: palomita en las tarjetas del inicio ---------- */
+function marcarRespondido(tema){
+  const t = document.querySelector('.tarjeta-punto[href="#'+tema+'"]');
+  if(t) t.classList.add("respondido");
+}
+
+/* ---------- Reglamento: saltos entre bloques ---------- */
+document.querySelectorAll(".salto").forEach(b=>{
+  b.addEventListener("click",()=>{
+    const d = document.getElementById(b.dataset.ir);
+    if(d) d.scrollIntoView({behavior:"smooth", block:"start"});
+  });
+});
+
+/* ---------- Reglamento: palomita / tache por toque ---------- */
+const barra = document.getElementById("barra-regl");
+const barraConteo = document.getElementById("barra-conteo");
+let reglamentoEnviado = false;
+
+function actualizarBarra(){
+  const n = document.querySelectorAll(".regla.rechazada").length;
+  const enReglamento = (location.hash || "#inicio") === "#reglamento";
+  const mostrar = enReglamento && n > 0 && !reglamentoEnviado;
+  barra.classList.toggle("ver", mostrar);
+  document.body.classList.toggle("con-barra", mostrar);
+  barraConteo.textContent = n === 1 ? "1 regla marcada" : n + " reglas marcadas";
+}
+
+document.querySelectorAll(".regla").forEach(r=>{
+  const si=r.querySelector(".tog.si"), no=r.querySelector(".tog.no");
+  function estado(ok){
+    r.classList.toggle("rechazada", !ok);
+    si.setAttribute("aria-pressed", ok?"true":"false");
+    no.setAttribute("aria-pressed", ok?"false":"true");
+    actualizarBarra();
+  }
+  si.addEventListener("click",()=>estado(true));
+  no.addEventListener("click",()=>{ estado(false); r.querySelector("textarea").focus(); });
+});
+
+async function enviarReglamento(btn){
+  if(reglamentoEnviado) return;
+  reglamentoEnviado = true;
+  const btnFijo = document.getElementById("barra-enviar");
+  const btnPie  = document.getElementById("enviar-reglamento");
+  [btnFijo, btnPie].forEach(b=>{ if(b) b.disabled = true; });
+  const nombre = document.getElementById("regl-nombre").value.trim();
+  const localidad = document.getElementById("regl-localidad").value.trim();
+  const rechazadas = [...document.querySelectorAll(".regla.rechazada")];
+  const nuevas = document.getElementById("reglas-nuevas").value.trim();
+  const envios = [];
+  if(rechazadas.length === 0){
+    envios.push({tipo:"reglamento", opcion:"todas de acuerdo", comentario:""});
+  } else {
+    rechazadas.forEach(r=>{
+      envios.push({
+        tipo:"regla rechazada",
+        opcion:r.dataset.id+" — "+r.dataset.corta,
+        comentario:(r.querySelector("textarea").value.trim() || "(sin motivo)")
+      });
+    });
+  }
+  if(nuevas) envios.push({tipo:"regla nueva", opcion:"", comentario:nuevas});
+  for(const e of envios){
+    await enviar({...e, tema:"reglamento", nombre, localidad, fecha:new Date().toISOString()});
+    await new Promise(r=>setTimeout(r,250));
+  }
+  document.getElementById("gracias-reglamento").classList.add("ver");
+  if(btnPie) btnPie.textContent = "Revisión enviada";
+  marcarRespondido("reglamento");
+  actualizarBarra();
+  document.getElementById("gracias-reglamento").scrollIntoView({behavior:"smooth", block:"center"});
+}
+const btnRegl = document.getElementById("enviar-reglamento");
+if(btnRegl) btnRegl.addEventListener("click", ()=>enviarReglamento(btnRegl));
+const btnBarra = document.getElementById("barra-enviar");
+if(btnBarra) btnBarra.addEventListener("click", ()=>enviarReglamento(btnBarra));
+
+/* Primera pintada, ya con todo definido */
+mostrarVista();
 
 document.querySelectorAll("[data-envia-comentario]").forEach(btn=>{
   btn.addEventListener("click",()=>{
@@ -805,6 +1171,7 @@ document.querySelectorAll("[data-envia-comentario]").forEach(btn=>{
     }).finally(()=>{
       caja.querySelector(".gracias").classList.add("ver");
       btn.textContent = "Enviado";
+      marcarRespondido(caja.dataset.tema);
     });
   });
 });
